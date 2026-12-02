@@ -3,7 +3,7 @@
 A production-style Spring Boot 3 backend service that exposes system health, database latency, and JVM metrics APIs.  
 Designed as a portfolio-ready project to demonstrate backend engineering practices, observability, and CI integration.
 
-![Java](https://img.shields.io/badge/Java-21-blue)
+![Java](https://img.shields.io/badge/Java-17-blue)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)
 ![Build](https://github.com/oPeterOc2/system-health-monitoring-api/actions/workflows/ci.yml/badge.svg)
 
@@ -40,7 +40,7 @@ The project is designed to demonstrate backend engineering fundamentals, observa
 ---
 ## Tech Stack
 
-- **Java 21**
+- **Java 17**
 - **Spring Boot 3**
 - **Maven**
 - **H2 Database (in‑memory)**
@@ -58,7 +58,7 @@ service/           → Business logic
 dto/               → API response models
 util/              → System & JVM metric utilities
 exception/         → Global exception handling
-filter/            → Request logging with correlation ID
+config/            → Request logging filter
 </pre>
 
 This structure keeps the codebase maintainable, testable, and production‑ready.
@@ -66,7 +66,7 @@ This structure keeps the codebase maintainable, testable, and production‑ready
 ## Setup & Run
 
 ### Prerequisites
-- Java 21
+- Java 17
 - Maven (or use the included Maven Wrapper)
 - GitHub Codespaces / local environment
 
@@ -126,9 +126,8 @@ Measures real database latency using H2 in‑memory DB.
 Example response:
 <pre>
 {
-  "database": "H2",
-  "latencyMs": 3,
-  "status": "UP"
+  "connection": "UP",
+  "latencyMs": 12
 }
 </pre>
 
@@ -138,43 +137,37 @@ Example response:
 Returns detailed JVM and system metrics including CPU usage, memory usage, GC counts, thread count, and uptime.
 
 Example response:
-<pre>
+ 
+```json
 {
-  "cpu": {
-    "processCpuLoad": 0.12,
-    "systemCpuLoad": 0.35
-  },
-  "memory": {
-    "heapUsed": 134217728,
-    "heapCommitted": 268435456,
-    "nonHeapUsed": 45219840
-  },
-  "gc": {
-    "youngGcCount": 5,
-    "oldGcCount": 1
-  },
-  "threads": {
-    "threadCount": 22
-  },
-  "system": {
-    "loadAverage": 1.42,
-    "uptimeMs": 1234567
-  }
+"processCpuLoad": 0.12,
+"systemCpuLoad": 0.35,
+"heapUsed": 134217728,
+"heapMax": 268435456,
+"nonHeapUsed": 45219840,
+"nonHeapMax": 67108864,
+"loadAvg1m": 1.42,
+"loadAvg5m": 0.00,
+"loadAvg15m": 0.00,
+"youngGcCount": 5,
+"oldGcCount": 1,
+"threadCount": 22,
+"uptime": 1234567
 }
-</pre>
+```
 
 ## Project Structure
 
 <pre>
 src/
  └── main/
-      ├── java/com/example/health/
+      ├── java/com/example/healthmonitoring/
       │     ├── controller/      → REST endpoints
       │     ├── service/         → Business logic
       │     ├── dto/             → Response models
       │     ├── util/            → System & JVM metric utilities
       │     ├── exception/       → Global exception handling
-      │     └── filter/          → Request logging filter
+      │     └── config/          → Request logging filter
       │
       └── resources/
             └── application.properties
@@ -210,6 +203,17 @@ Instead, all endpoints are implemented manually to demonstrate backend engineeri
 
 - **Reinventing the wheel for production**  
   In real systems, Actuator is usually preferred for completeness and reliability.
+
+## ⚠️ Demo Limitations
+
+This project is intended for demonstration purposes.
+
+Current limitations include:
+
+- Authentication and authorization are not implemented.
+- H2 in-memory database is used for demonstration only.
+- Metrics collection is designed for learning and portfolio purposes.
+- Additional hardening would be required before production deployment.
 
 ## Future Improvements
 
